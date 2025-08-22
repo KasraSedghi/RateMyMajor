@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Universities & Majors</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .compare-container { max-width: 900px; margin: 40px auto; background: var(--bg-alt); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 32px; }
+        .compare-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+        .compare-table th, .compare-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); text-align: center; }
+        .compare-table th { background: #f8fafc; font-weight: 700; font-size: 15px; }
+        .compare-table td a { color: var(--primary); text-decoration: underline; cursor: pointer; }
+        .star-row { font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a class="brand" href="./index.html"><span class="check" aria-hidden="true"></span> Rate My Major</a>
+            <nav class="nav">
+                <a href="./compare.html">Compare</a>
+                <a href="./survey.html">Survey</a>
+                <a href="./about.html">About</a>
+            </nav>
+        </div>
+    </header>
+    <div class="compare-container">
+        <h2 style="text-align:center;">Compare Universities & Majors</h2>
+        <form id="compare-form" style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:24px;">
+            <div>
+                <label for="uni1">University 1</label>
+                <select id="uni1" required>
+                    <option value="umd">University of Maryland</option>
+                    <option value="jhu">Johns Hopkins University</option>
+                    <option value="umbc">UMBC</option>
+                </select>
+            </div>
+            <div>
+                <label for="major1">Major</label>
+                <select id="major1" required>
+                    <option value="cs">Computer Science</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="biology">Biology</option>
+                </select>
+            </div>
+            <div>
+                <label for="uni2">University 2</label>
+                <select id="uni2" required>
+                    <option value="jhu">Johns Hopkins University</option>
+                    <option value="umd">University of Maryland</option>
+                    <option value="umbc">UMBC</option>
+                </select>
+            </div>
+            <div>
+                <label for="major2">Major</label>
+                <select id="major2" required>
+                    <option value="cs">Computer Science</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="biology">Biology</option>
+                </select>
+            </div>
+            <button type="submit" class="btn" style="margin-top:24px;">Compare</button>
+        </form>
+        <table class="compare-table" id="results-table" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th id="uni1-name"></th>
+                    <th id="uni2-name"></th>
+                </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+        </table>
+    </div>
+    <footer>
+        <div class="container footer-inner">
+            <div>© <span id="year"></span> Rate My Major</div>
+        </div>
+    </footer>
+    <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Fake demo data for MPA and factors
+    const demoData = {
+        umd: {
+            name: 'University of Maryland',
+            cs: { mpa: 4.5, cost: 4, applicability: 5, connections: 4, campus: 4, difficulty: 4, housing: 4, clubs: 5, reviewsUrl: './major.html?college=umd-college-park&major=computer-science' },
+            engineering: { mpa: 4.2, cost: 3, applicability: 4, connections: 4, campus: 3, difficulty: 5, housing: 4, clubs: 4, reviewsUrl: './major.html?college=umd-college-park&major=engineering' },
+            biology: { mpa: 4.0, cost: 4, applicability: 4, connections: 3, campus: 4, difficulty: 3, housing: 4, clubs: 3, reviewsUrl: './major.html?college=umd-college-park&major=biology' }
+        },
+        jhu: {
+            name: 'Johns Hopkins University',
+            cs: { mpa: 4.7, cost: 2, applicability: 5, connections: 5, campus: 5, difficulty: 5, housing: 5, clubs: 5, reviewsUrl: './major.html?college=johns-hopkins&major=computer-science' },
+            engineering: { mpa: 4.8, cost: 2, applicability: 5, connections: 5, campus: 5, difficulty: 5, housing: 5, clubs: 5, reviewsUrl: './major.html?college=johns-hopkins&major=engineering' },
+            biology: { mpa: 4.6, cost: 2, applicability: 5, connections: 5, campus: 5, difficulty: 4, housing: 5, clubs: 4, reviewsUrl: './major.html?college=johns-hopkins&major=biology' }
+        },
+        umbc: {
+            name: 'UMBC',
+            cs: { mpa: 4.2, cost: 5, applicability: 4, connections: 3, campus: 4, difficulty: 3, housing: 4, clubs: 4, reviewsUrl: './major.html?college=umbc&major=computer-science' },
+            engineering: { mpa: 4.0, cost: 4, applicability: 4, connections: 3, campus: 4, difficulty: 4, housing: 4, clubs: 4, reviewsUrl: './major.html?college=umbc&major=engineering' },
+            biology: { mpa: 3.8, cost: 5, applicability: 4, connections: 3, campus: 4, difficulty: 3, housing: 4, clubs: 3, reviewsUrl: './major.html?college=umbc&major=biology' }
+        }
+    };
+    const factors = [
+        { key: 'mpa', label: 'MPA (Major Point Average)' },
+        { key: 'cost', label: 'Cost' },
+        { key: 'applicability', label: 'Applicability' },
+        { key: 'connections', label: 'Connections' },
+        { key: 'campus', label: 'Campus Life' },
+        { key: 'difficulty', label: 'Major Difficulty' },
+        { key: 'housing', label: 'Housing' },
+        { key: 'clubs', label: 'Clubs' }
+    ];
+    document.getElementById('compare-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const uni1 = document.getElementById('uni1').value;
+        const major1 = document.getElementById('major1').value;
+        const uni2 = document.getElementById('uni2').value;
+        const major2 = document.getElementById('major2').value;
+        const data1 = demoData[uni1][major1];
+        const data2 = demoData[uni2][major2];
+        document.getElementById('uni1-name').textContent = demoData[uni1].name + ' - ' + major1.replace(/\b\w/g, l => l.toUpperCase());
+        document.getElementById('uni2-name').textContent = demoData[uni2].name + ' - ' + major2.replace(/\b\w/g, l => l.toUpperCase());
+        const tbody = document.getElementById('results-body');
+        tbody.innerHTML = '';
+        factors.forEach(f => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${f.label}</td><td class="star-row">${f.key === 'mpa' ? data1.mpa : '★'.repeat(data1[f.key])}</td><td class="star-row">${f.key === 'mpa' ? data2.mpa : '★'.repeat(data2[f.key])}</td>`;
+            tbody.appendChild(tr);
+        });
+        // Add review links
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>See Reviews</td><td><a href="${data1.reviewsUrl}" target="_blank">View Reviews</a></td><td><a href="${data2.reviewsUrl}" target="_blank">View Reviews</a></td>`;
+        tbody.appendChild(tr);
+        document.getElementById('results-table').style.display = '';
+    });
+    </script>
+</body>
+</html>

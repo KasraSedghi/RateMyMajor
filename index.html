@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Rate My Major</title>
+	<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+	<header>
+		<div class="container header-inner">
+			<a class="brand" href="./index.html"><span class="check" aria-hidden="true"></span> Rate My Major</a>
+			<nav class="nav">
+               
+				<a href="./compare.html">Compare</a>
+				   <a href="./survey.html">Survey</a>
+				<a href="./about.html">About</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero">
+			<div class="container">
+				<h1>Make Good Choices</h1>
+				<p>Find, rate, and compare majors in Maryland</p>
+				   <form class="search" id="search-form">
+					   <label for="q" class="sr-only">Search</label>
+					   <input id="q" name="q" placeholder="Search colleges or majors..." required>
+					   <button type="submit">Search</button>
+				   </form>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<h2>Featured Maryland Colleges</h2>
+				<p class="lead">Explore top-rated programs at Maryland's leading institutions</p>
+				<div id="college-grid" class="grid" aria-live="polite"></div>
+			</div>
+		</section>
+
+		<section class="section stats">
+			<div class="container">
+				<div class="stats-grid">
+					<div class="stat"><h3>3</h3><p>Colleges</p></div>
+					<div class="stat"><h3>4</h3><p>Majors</p></div>
+					<div class="stat"><h3>100k+</h3><p>Avg Starting Salary (CS)</p></div>
+					<div class="stat"><h3>85%+</h3><p>Grad Rates</p></div>
+				</div>
+			</div>
+		</section>
+
+	   <script src="./assets/js/utils.js"></script>
+	   <script src="./assets/js/data.js"></script>
+	   <script>
+	   const rmmH = window.RMM.h, rmm$ = window.RMM.$, rmm$$ = window.RMM.$$;
+	   const rmmColleges = window.RMM.colleges;
+	   const rmmCollegeGrid = document.getElementById('college-grid');
+	   function renderColleges(items) {
+		   rmmCollegeGrid.replaceChildren(
+			   ...items.map(c => rmmH('div', { class: 'card' }, [
+				   rmmH('h3', {}, [c.name]),
+				   rmmH('div', { class: 'muted' }, [c.location]),
+				   rmmH('a', { class: 'link', href: `./college.html?slug=${encodeURIComponent(c.slug)}` }, ['View majors'])
+			   ]))
+		   );
+	   }
+	   renderColleges(rmmColleges);
+	   rmm$('#search-form').addEventListener('submit', function(e) {
+		   e.preventDefault();
+		   const q = rmm$('#q').value.trim().toLowerCase();
+		   if (!q) { renderColleges(rmmColleges); return; }
+		   const filtered = rmmColleges.filter(c => c.name.toLowerCase().includes(q) || c.location.toLowerCase().includes(q));
+		   renderColleges(filtered);
+	   });
+	   </script>
+	   </main>
+
+	<footer>
+		<div class="container footer-inner">
+			   <div>© <span id="year"></span> Rate My Major</div>
+		</div>
+	</footer>
+
+	<script src="./assets/js/utils.js"></script>
+	<script src="./assets/js/data.js"></script>
+	<script>
+		const { h } = window.RMM
+		const colleges = window.RMM.colleges
+		const grid = document.getElementById('college-grid')
+		grid.replaceChildren(
+			...colleges.map(c =>
+				h('div', { class: 'card' }, [
+					h('h3', {}, [c.name]),
+					h('div', { class: 'muted' }, [c.location]),
+					h('a', { class: 'link', href: `./college.html?slug=${encodeURIComponent(c.slug)}` }, ['View details'])
+				])
+			)
+		)
+		document.getElementById('year').textContent = String(new Date().getFullYear())
+	</script>
+</body>
+</html>
+
+

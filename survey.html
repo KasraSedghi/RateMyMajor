@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Major Survey</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .survey-container { max-width: 600px; margin: 40px auto; background: var(--bg-alt); border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 32px; }
+        .survey-container h2 { text-align: center; margin-bottom: 24px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        select, .star-rating { width: 100%; }
+        .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+        .star-rating input { display: none; }
+        .star-rating label { color: #ccc; font-size: 2em; cursor: pointer; margin: 0 2px; transition: color 0.2s; }
+        .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: #43a047; }
+        .survey-submit { display: block; width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1.1em; font-weight: 700; cursor: pointer; }
+        .survey-submit:hover { background: var(--primary-600); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a class="brand" href="./index.html"><span class="check" aria-hidden="true"></span> Rate My Major</a>
+            <nav class="nav">
+                
+                <a href="./compare.html">Compare</a>
+                <a href="./survey.html">Survey</a>
+                <a href="./about.html">About</a>
+            </nav>
+        </div>
+    </header>
+    <div class="survey-container">
+        <h2>Major Experience Survey</h2>
+        <form>
+            <div class="form-group">
+                <label for="status">Are you an undergraduate, graduate, or alum?</label>
+                <select id="status" name="status" required>
+                    <option value="">Select...</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="graduate">Graduate</option>
+                    <option value="alum">Alum</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="major">What is your major?</label>
+                <select id="major" name="major" required>
+                    <option value="">Select a STEM Major...</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Environmental Science">Environmental Science</option>
+                    <option value="Statistics">Statistics</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Neuroscience">Neuroscience</option>
+                    <option value="Geology">Geology</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>How important is cost of major to your schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="cost-5" name="cost" value="5"><label for="cost-5">★</label>
+                    <input type="radio" id="cost-4" name="cost" value="4"><label for="cost-4">★</label>
+                    <input type="radio" id="cost-3" name="cost" value="3"><label for="cost-3">★</label>
+                    <input type="radio" id="cost-2" name="cost" value="2"><label for="cost-2">★</label>
+                    <input type="radio" id="cost-1" name="cost" value="1"><label for="cost-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important is applicability of major to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="applicability-5" name="applicability" value="5"><label for="applicability-5">★</label>
+                    <input type="radio" id="applicability-4" name="applicability" value="4"><label for="applicability-4">★</label>
+                    <input type="radio" id="applicability-3" name="applicability" value="3"><label for="applicability-3">★</label>
+                    <input type="radio" id="applicability-2" name="applicability" value="2"><label for="applicability-2">★</label>
+                    <input type="radio" id="applicability-1" name="applicability" value="1"><label for="applicability-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important are connections of major to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="connections-5" name="connections" value="5"><label for="connections-5">★</label>
+                    <input type="radio" id="connections-4" name="connections" value="4"><label for="connections-4">★</label>
+                    <input type="radio" id="connections-3" name="connections" value="3"><label for="connections-3">★</label>
+                    <input type="radio" id="connections-2" name="connections" value="2"><label for="connections-2">★</label>
+                    <input type="radio" id="connections-1" name="connections" value="1"><label for="connections-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important is the duration of your major to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="duration-5" name="duration" value="5"><label for="duration-5">★</label>
+                    <input type="radio" id="duration-4" name="duration" value="4"><label for="duration-4">★</label>
+                    <input type="radio" id="duration-3" name="duration" value="3"><label for="duration-3">★</label>
+                    <input type="radio" id="duration-2" name="duration" value="2"><label for="duration-2">★</label>
+                    <input type="radio" id="duration-1" name="duration" value="1"><label for="duration-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important is campus life to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="campuslife-5" name="campuslife" value="5"><label for="campuslife-5">★</label>
+                    <input type="radio" id="campuslife-4" name="campuslife" value="4"><label for="campuslife-4">★</label>
+                    <input type="radio" id="campuslife-3" name="campuslife" value="3"><label for="campuslife-3">★</label>
+                    <input type="radio" id="campuslife-2" name="campuslife" value="2"><label for="campuslife-2">★</label>
+                    <input type="radio" id="campuslife-1" name="campuslife" value="1"><label for="campuslife-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important is difficulty of major to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="difficulty-5" name="difficulty" value="5"><label for="difficulty-5">★</label>
+                    <input type="radio" id="difficulty-4" name="difficulty" value="4"><label for="difficulty-4">★</label>
+                    <input type="radio" id="difficulty-3" name="difficulty" value="3"><label for="difficulty-3">★</label>
+                    <input type="radio" id="difficulty-2" name="difficulty" value="2"><label for="difficulty-2">★</label>
+                    <input type="radio" id="difficulty-1" name="difficulty" value="1"><label for="difficulty-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important is housing to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="housing-5" name="housing" value="5"><label for="housing-5">★</label>
+                    <input type="radio" id="housing-4" name="housing" value="4"><label for="housing-4">★</label>
+                    <input type="radio" id="housing-3" name="housing" value="3"><label for="housing-3">★</label>
+                    <input type="radio" id="housing-2" name="housing" value="2"><label for="housing-2">★</label>
+                    <input type="radio" id="housing-1" name="housing" value="1"><label for="housing-1">★</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>How important are clubs to you for schooling?</label>
+                <div class="star-rating">
+                    <input type="radio" id="clubs-5" name="clubs" value="5"><label for="clubs-5">★</label>
+                    <input type="radio" id="clubs-4" name="clubs" value="4"><label for="clubs-4">★</label>
+                    <input type="radio" id="clubs-3" name="clubs" value="3"><label for="clubs-3">★</label>
+                    <input type="radio" id="clubs-2" name="clubs" value="2"><label for="clubs-2">★</label>
+                    <input type="radio" id="clubs-1" name="clubs" value="1"><label for="clubs-1">★</label>
+                </div>
+            </div>
+            <button type="submit" class="survey-submit">Submit Survey</button>
+        </form>
+    </div>
+</body>
+</html>

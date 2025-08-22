@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Major - Rate My Major</title>
+	<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+	<header>
+		<div class="container header-inner">
+			<a class="brand" href="./index.html"><span class="check" aria-hidden="true"></span> Rate My Major</a>
+			<nav class="nav">
+               
+				<a href="./compare.html">Compare</a>
+				<a href="./survey.html">Survey</a>
+				<a href="./about.html">About</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="section">
+		<div class="container space-y-6">
+			   <div><a id="back" class="link" href="#">← Back</a></div>
+			<div id="header"></div>
+			<div class="row">
+				<div class="card">
+					<h3>Overview</h3>
+					<div id="overview" class="space-y-2"></div>
+				</div>
+				<div class="card">
+					<h3>Clubs</h3>
+					<div id="clubs" class="space-y-2"></div>
+				</div>
+			</div>
+			<div class="card">
+				<h3>Student Reviews (MVP placeholder)</h3>
+				<form id="review-form" class="space-y-4">
+					<div>
+						<label for="rating">Overall Rating (1-5)</label>
+						<input id="rating" name="rating" type="number" min="1" max="5" required>
+					</div>
+					<div>
+						<label for="content">Your Thoughts</label>
+						<textarea id="content" name="content" placeholder="Share your experience..." required></textarea>
+					</div>
+					<button class="btn" type="submit">Submit</button>
+				</form>
+				<div id="reviews" class="space-y-2"></div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="container footer-inner">
+			   <div>© <span id="year"></span> Rate My Major</div>
+		</div>
+	</footer>
+
+	<script src="./assets/js/utils.js"></script>
+	<script src="./assets/js/data.js"></script>
+	<script>
+		const { h, $, stars, money } = window.RMM
+		const { colleges, majorsByCollege } = window.RMM
+		const params = new URLSearchParams(location.search)
+		const collegeSlug = params.get('college')
+		const majorSlug = params.get('major')
+		const college = colleges.find(c => c.slug === collegeSlug)
+		const major = college ? (majorsByCollege[college.id] || []).find(m => m.slug === majorSlug) : undefined
+		const header = document.getElementById('header')
+		const overview = document.getElementById('overview')
+		const clubs = document.getElementById('clubs')
+		const back = document.getElementById('back')
+		const reviews = document.getElementById('reviews')
+
+		if (!college || !major) {
+			header.textContent = 'Major not found'
+		} else {
+			document.title = `${major.name} - ${college.name}`
+			   back.onclick = (e) => { e.preventDefault(); history.back(); }
+			header.replaceChildren(
+				h('div', { class: 'space-y-2' }, [
+					h('h1', {}, [major.name]),
+					h('span', { class: 'muted' }, [college.name])
+				])
+			)
+			overview.replaceChildren(
+				h('div', {}, ['Overall: ', stars(major.rating)]),
+				h('div', {}, [`Difficulty: ${major.difficulty.toFixed(1)} / 5`]),
+				h('div', {}, [`ROI: ${major.roi.toFixed(1)} / 5`]),
+				h('div', {}, [`Job prospects: ${major.jobs.toFixed(1)} / 5`]),
+				h('div', {}, [`Average starting salary: ${money(major.salary)}`]),
+				h('div', {}, [`Graduation rate: ${major.gradRate}%`])
+			)
+			clubs.replaceChildren(
+				...(major.clubs || []).map(c => h('span', { class: 'pill' }, [c]))
+			)
+		}
+
+		const form = document.getElementById('review-form')
+		const STORAGE_KEY = `rmm-reviews-${collegeSlug}-${majorSlug}`
+		function loadReviews() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') } catch { return [] } }
+		function saveReviews(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)) }
+		function renderReviews() {
+			const list = loadReviews()
+			reviews.replaceChildren(
+				...list.map(r => h('div', { class: 'card' }, [
+						h('div', {}, ['Rating: ', stars(Number(r.rating))]),
+						h('div', { class: 'muted' }, [new Date(r.createdAt).toLocaleString()]),
+						h('div', {}, [r.content])
+					]))
+			)
+		}
+		form.addEventListener('submit', (e) => {
+			e.preventDefault()
+			const data = new FormData(form)
+			const entry = { rating: data.get('rating'), content: data.get('content'), createdAt: Date.now() }
+			const list = loadReviews(); list.unshift(entry); saveReviews(list); form.reset(); renderReviews()
+		})
+		renderReviews()
+
+		document.getElementById('year').textContent = String(new Date().getFullYear())
+	</script>
+</body>
+</html>
+
+

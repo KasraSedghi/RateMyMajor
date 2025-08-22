@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>College - Rate My Major</title>
+	<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+	<header>
+		<div class="container header-inner">
+			<a class="brand" href="./index.html"><span class="check" aria-hidden="true"></span> Rate My Major</a>
+			<nav class="nav">
+               
+				<a href="./compare.html">Compare</a>
+				   <a href="./survey.html">Survey</a>
+				<a href="./about.html">About</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="section">
+		<div class="container space-y-6">
+			<div><a class="link" href="./index.html">← Home</a></div>
+			<div id="header"></div>
+			<div class="row">
+				<div class="card">
+					<h3>Admissions</h3>
+					<table id="admissions"></table>
+				</div>
+				<div class="card">
+					<h3>Majors</h3>
+					<div id="majors" class="grid"></div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="container footer-inner">
+			   <div>© <span id="year"></span> Rate My Major</div>
+		</div>
+	</footer>
+
+	<script src="./assets/js/utils.js"></script>
+	<script src="./assets/js/data.js"></script>
+	<script>
+		const { h, money } = window.RMM
+		const { colleges, majorsByCollege } = window.RMM
+		const params = new URLSearchParams(location.search)
+		const slug = params.get('slug')
+		const college = colleges.find(c => c.slug === slug)
+		const header = document.getElementById('header')
+		const majorsEl = document.getElementById('majors')
+		const admissions = document.getElementById('admissions')
+		if (!college) {
+			header.textContent = 'College not found'
+		} else {
+			document.title = `${college.name} - Rate My Major`
+			header.replaceChildren(
+				h('div', { class: 'space-y-2' }, [
+					h('h1', {}, [college.name]),
+					h('div', { class: 'muted' }, [college.location]),
+					h('a', { class: 'link', href: college.website, target: '_blank', rel: 'noopener' }, ['Visit website'])
+				])
+			)
+			const majors = majorsByCollege[college.id] || []
+			majorsEl.replaceChildren(
+				...majors.map(m => h('div', { class: 'card' }, [
+					h('h3', {}, [m.name]),
+					h('div', { class: 'muted' }, [`Rating `, String(m.rating.toFixed(1)), ' / 5 ']),
+					h('a', { class: 'link', href: `./major.html?college=${encodeURIComponent(slug)}&major=${encodeURIComponent(m.slug)}` }, ['View major'])
+				]))
+			)
+			const rows = []
+			if (college.type === 'PUBLIC') {
+				rows.push(['In-state acceptance', (college.inStateAcceptanceRate ?? '-') + '%'])
+				rows.push(['Out-of-state acceptance', (college.outOfStateAcceptanceRate ?? '-') + '%'])
+			} else {
+				rows.push(['Overall acceptance', (college.overallAcceptanceRate ?? '-') + '%'])
+				rows.push(['Non-legacy/sports acceptance', '—'])
+			}
+			rows.push(['Total applicants last year', String(college.totalApplicants)])
+			rows.push(['Application deadline', college.applicationDeadline])
+			admissions.replaceChildren(
+				...rows.map(([k, v]) => h('tr', {}, [h('th', {}, [k]), h('td', {}, [v])]))
+			)
+		}
+		document.getElementById('year').textContent = String(new Date().getFullYear())
+	</script>
+</body>
+</html>
+
+
